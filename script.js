@@ -118,7 +118,6 @@ You're the sunflower (yeah)`
   }
 ];
 
-
 const playlistBlock = document.getElementById('playlist-block');
 const playerBlock = document.getElementById('player-block');
 const trackListEl = document.getElementById('track-list');
@@ -128,6 +127,10 @@ const audio = document.getElementById('audio-element');
 const coverImg = document.getElementById('cover-img');
 const songTitle = document.getElementById('song-title');
 const songArtist = document.getElementById('song-artist');
+
+const progressBar = document.getElementById('progress-bar');
+const currentTimeEl = document.getElementById('current-time');
+const durationTimeEl = document.getElementById('duration-time');
 
 const playPauseButton = document.getElementById('play-pause-button');
 const prevButton = document.getElementById('prev-button');
@@ -143,6 +146,12 @@ let currentTrackIndex = 0;
 let isPlaying = false;
 let isShuffle = false;
 
+function formatTime(seconds) {
+  if (isNaN(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const sec = Math.floor(seconds % 60);
+  return mins + ":" + (sec < 10 ? "0" : "") + sec;
+}
 
 function openTrack(index) {
   currentTrackIndex = index;
@@ -152,12 +161,10 @@ function openTrack(index) {
   playTrack();
 }
 
-
 backButton.addEventListener('click', () => {
   playerBlock.classList.add('hidden');
   playlistBlock.classList.remove('hidden');
 });
-
 
 function renderPlaylist() {
   trackListEl.innerHTML = '';
@@ -177,7 +184,6 @@ function renderPlaylist() {
   });
 }
 
-
 function loadTrack(index) {
   const track = tracks[index];
   audio.src = track.src;
@@ -186,10 +192,14 @@ function loadTrack(index) {
   songArtist.textContent = track.artist;
   lyricsBox.textContent = track.lyrics;
   lyricsBox.classList.add('hidden');
+  
+  progressBar.value = 0;
+  currentTimeEl.textContent = "0:00";
+  durationTimeEl.textContent = "0:00";
+
   downloadButton.href = track.src;
   downloadButton.setAttribute('download', `${track.artist} - ${track.title}.mp3`);
 }
-
 
 function playTrack() {
   audio.play();
@@ -197,13 +207,11 @@ function playTrack() {
   playPauseButton.textContent = '⏸';
 }
 
-
 function pauseTrack() {
   audio.pause();
   isPlaying = false;
   playPauseButton.textContent = '▶';
 }
-
 
 playPauseButton.addEventListener('click', () => {
   isPlaying ? pauseTrack() : playTrack();
@@ -215,19 +223,14 @@ prevButton.addEventListener('click', () => {
   playTrack();
 });
 
-
 function playNext() {
-
   if (isShuffle) {
     let randomIndex;
     do {
       randomIndex = Math.floor(Math.random() * tracks.length);
-    } 
-    while (randomIndex === currentTrackIndex && tracks.length > 1);
+    } while (randomIndex === currentTrackIndex && tracks.length > 1);
     currentTrackIndex = randomIndex;
-  } 
-
-  else{
+  } else {
     currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
   }
 
@@ -245,6 +248,20 @@ shuffleButton.addEventListener('click', () => {
 
 volumeBar.addEventListener('input', (e) => {
   audio.volume = e.target.value;
+});
+
+audio.addEventListener('timeupdate', () => {
+  if (audio.duration) {
+    progressBar.value = (audio.currentTime / audio.duration) * 100;
+    currentTimeEl.textContent = formatTime(audio.currentTime);
+    durationTimeEl.textContent = formatTime(audio.duration);
+  }
+});
+
+progressBar.addEventListener('input', (e) => {
+  if (audio.duration) {
+    audio.currentTime = (e.target.value / 100) * audio.duration;
+  }
 });
 
 lyricsButton.addEventListener('click', () => {
