@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аудио-плеер</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player-container">
+
+  <div id="playlist-block">
+    <h2>Список треков</h2>
+    <ul class="track-list" id="track-list"></ul>
+  </div>
+
+  <div id="player-block" class="hidden">
+    <button class="back-button" id="back-button">← К списку треков</button>
+
+    <div class="cover-wrapper">
+      <img src="" alt="Обложка" class="cover-img" id="cover-img">
+    </div>
+
+    <div class="song-details">
+      <div class="song-title" id="song-title">Название трека</div>
+      <div class="song-artist" id="song-artist">Исполнитель</div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-button" id="shuffle-button" title="Перемешать">🔀</button>
+      <button class="ctrl-button" id="prev-button" title="Предыдущий трек">⏮</button>
+      <button class="ctrl-button play-pause" id="play-pause-button" title="Воспроизведение / Пауза">▶</button>
+      <button class="ctrl-button" id="next-button" title="Следующий трек">⏭</button>
+    </div>
+
+    <div class="volume-container">
+      <span>🔈</span>
+      <input type="range" id="volume-bar" min="0" max="1" step="0.01" value="0.8">
+      <span>🔊</span>
+    </div>
+
+    <div class="extra-controls">
+      <button class="extra-button" id="lyrics-button"> Текст песни</button>
+      <a class="extra-button" id="download-button" href="#" download>Скачать</a>
+    </div>
+
+    <div class="lyrics-box hidden" id="lyrics-box"></div>
+  </div>
+</div>
+
+<audio id="audio-element"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
